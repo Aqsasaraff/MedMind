@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medicine Confirmation</title>
+</head>
+
+<body>
+
+    <h2>💊 Medicine Reminder</h2>
+
+    <p>
+        <strong>Medicine:</strong> {{ medicine.name }}
+    </p>
+
+    <p>
+        <strong>Reminder time:</strong> {{ dose_time }}
+    </p>
+
+    {% if message %}
+        <div>
+            {{ message }}
+        </div>
+    {% endif %}
+
+    {% if not success and not already_taken and not out_of_stock %}
+
+        <p>
+            Did you take your medicine?
+        </p>
+
+        <p>
+            <strong>Quantity remaining:</strong>
+            {{ medicine.quantity }}
+        </p>
+
+        <form method="POST"
+              action="{% url 'medicine_taken' medicine.id dose_time %}">
+            {% csrf_token %}
+
+            <button type="submit">
+                Confirm Medicine Taken
+            </button>
+        </form>
+
+    {% endif %}
+
+</body>
+</html>

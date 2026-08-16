@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Add Medicines{% endblock %}
+
+{%block content%}
+
+<div class="container my-5 d-flex justify-content-center">
+  <form method="post" class="w-50 border rounded-3 p-4 shadow">
+    {% csrf_token %}
+    <h3 class="mb-4 text-center">Add New Medicine</h3>
+
+    <div class="mb-3">
+      <label for="name" class="form-label">Name</label>
+      <input type="text" id="name" name="name" required class="form-control" placeholder="Enter medicine name">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Times Per Day</label>
+      <input type="number" id="times_per_day" name="times_per_day" min="1" max="4" value="1" class="form-control">
+    </div>
+
+    <div id="time-container"></div>
+
+    <script>
+      function renderTimeInputs() {
+        let count = document.getElementById("times_per_day").value;
+        let container = document.getElementById("time-container");
+
+        container.innerHTML = "";
+
+        for (let i = 1; i <= count; i++) {
+          container.innerHTML += `
+                <div class="mb-3">
+                    <label class="form-label">Time ${i}</label>
+                    <input type="time" name="dose_time_${i}" 
+                           required class="form-control">
+                </div>
+            `;
+        }
+      }
+
+      renderTimeInputs();
+
+      document.getElementById("times_per_day")
+        .addEventListener("change", renderTimeInputs);
+    </script>
+
+
+    <div class="mb-3">
+      <label for="expiry" class="form-label">Expiry Date</label>
+      <input type="date" id="expiry" name="expiry" required class="form-control">
+    </div>
+
+    <div class="mb-3">
+      <label for="quantity" class="form-label">Quantity</label>
+      <input type="number" id="quantity" name="quantity" required class="form-control" placeholder="Enter quantity">
+    </div>
+
+    <button type="submit" class="btn btn-success w-100">Add Medicine</button>
+  </form>
+
+  {% if messages %}
+  {% for message in messages %}
+  <div class="alert alert-success alert-dismissible fade show position-fixed bottom-0 end-0 p-3"
+    style="min-width: 300px; max-width: 400px; " role="alert">
+    {{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endfor %}
+  {% endif %}
+
+</div>
+{% endblock %}
